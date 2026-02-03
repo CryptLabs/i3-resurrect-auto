@@ -1,7 +1,10 @@
 #!/bin/bash
 
 # i3-resurrect-auto configuration
+# Location: ~/.config/i3-resurrect-auto/config.sh
+# 
 # Map workspace numbers/names to profile names
+# Check your workspace names with: i3-msg -t get_workspaces | jq '.[].name'
 
 declare -A workspace_map=(
     ["1"]="Workspace1"

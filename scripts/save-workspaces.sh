@@ -1,10 +1,29 @@
 #!/bin/bash
 
 # Save all i3 workspaces to profiles
-# https://github.com/YOUR_USERNAME/i3-resurrect-auto
+# https://github.com/CryptLabs/i3-resurrect-auto
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "$SCRIPT_DIR/config.sh"
+# Config locations (in order of priority)
+CONFIG_USER="$HOME/.config/i3-resurrect-auto/config.sh"
+CONFIG_SYSTEM="/usr/share/i3-resurrect-auto/config.sh"
+CONFIG_LOCAL="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/config.sh"
+
+# Find and source config
+if [[ -f "$CONFIG_USER" ]]; then
+    source "$CONFIG_USER"
+elif [[ -f "$CONFIG_LOCAL" ]]; then
+    source "$CONFIG_LOCAL"
+elif [[ -f "$CONFIG_SYSTEM" ]]; then
+    # Copy system config to user dir on first run
+    mkdir -p "$(dirname "$CONFIG_USER")"
+    cp "$CONFIG_SYSTEM" "$CONFIG_USER"
+    echo "Created config at $CONFIG_USER - please edit it for your setup"
+    source "$CONFIG_USER"
+else
+    echo "Error: No config file found"
+    echo "Create one at: $CONFIG_USER"
+    exit 1
+fi
 
 # Ensure profile directory exists
 mkdir -p "$PROFILE_DIR"
